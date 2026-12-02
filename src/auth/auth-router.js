@@ -1,6 +1,6 @@
 import express from 'express';
 import {getMe, postLogin} from './auth-controller.js';
-import {authenticateToken} from './authentication.js';
+import {authenticateToken} from './auth.js';
 
 const authRouter = express.Router();
 

@@ -21,6 +21,22 @@ const findUserById = async (id) => {
   }
 };
 
+const selectUserByUsername = async (username) => {
+  try {
+    // prepared statement suojaa sql-injektioilta
+    const sql = 'SELECT * FROM Users WHERE username = ?';
+    const params = [username];
+    const result = await promisePool.execute(sql, params);
+    const [rows] = result;
+    //console.log('whole result object', result);
+    //console.log('rows', rows);
+    return rows[0];
+  } catch (e) {
+    console.error('error', e.message);
+    return {error: e.message};
+  }
+};
+
 const addUser = async (user) => {
   const {username, password, email, user_level_id} = user;
   // Jos user_level_id ei anneta, oletuksena 2 (User)
@@ -70,6 +86,7 @@ const deleteUserById = async (id) => {
 export {
   fetchAllUsers,
   findUserById,
+  selectUserByUsername,
   addUser,
   modifyUser,
   deleteUserById

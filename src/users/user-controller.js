@@ -6,6 +6,8 @@ import {
   modifyUser,
 } from './user-model.js';
 
+import bcrypt from 'bcryptjs';
+
 const getUsers = async (req, res) => {
   const users = await fetchAllUsers();
   res.json(users);
@@ -24,6 +26,9 @@ const postUser = async (req, res) => {
   if (!req.body.username || !req.body.password || !req.body.email) {
     return res.status(400).json({error: 400, message: 'Username, password or email missing.'});
   }
+
+  const hashedPassword = await bcrypt.hash(req.body.password, 10);
+  req.body.password = hashedPassword
   const user_id = await addUser(req.body);
   if (user_id.error) {
     return res.status(500).json(user_id);
