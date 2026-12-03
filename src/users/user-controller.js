@@ -14,7 +14,7 @@ const getUsers = async (req, res) => {
 };
 
 const getUserById = async (req, res) => {
-  const user = await findUserById(req.params.id);
+  const user = !isNaN(req.params.id) && await findUserById(req.params.id);
   if (user) {
     res.json(user);
   } else {
@@ -26,7 +26,6 @@ const postUser = async (req, res) => {
   if (!req.body.username || !req.body.password || !req.body.email) {
     return res.status(400).json({error: 400, message: 'Username, password or email missing.'});
   }
-
   const hashedPassword = await bcrypt.hash(req.body.password, 10);
   req.body.password = hashedPassword
   const user_id = await addUser(req.body);
@@ -37,7 +36,7 @@ const postUser = async (req, res) => {
 };
 
 const putUser = async (req, res) => {
-  const updatedUser = await modifyUser(req.params.id, req.body);
+  const updatedUser = !isNaN(req.params.id) && await modifyUser(req.params.id, req.body);
   if (!updatedUser) {
     return res.status(404).json({error: 404, message: 'User not found'});
   }
@@ -45,7 +44,7 @@ const putUser = async (req, res) => {
 };
 
 const deleteUser = async (req, res) => {
-  const success = await deleteUserById(req.params.id);
+  const success = !isNaN(req.params.id) && await deleteUserById(req.params.id);
   if (!success) {
     return res.status(404).json({error: 404, message: 'User not found'});
   }

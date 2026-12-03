@@ -17,13 +17,6 @@ app.use(express.json());
 app.use('/', express.static('public'));
 app.use('/api', express.static('docs'));
 
-// app.get('/api', (req, res) => {
-//   res.render('index', {
-//     title: 'Example REST api',
-//     message: 'Dummy /items endpoint API for now.',
-//   });
-// });
-
 app.use('/api/media', mediaRouter);
 app.use('/api/users', userRouter);
 app.use('/api/auth', authRouter);

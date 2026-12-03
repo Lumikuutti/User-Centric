@@ -8,8 +8,6 @@ const postLogin = async (req, res) => {
   const user = await selectUserByUsername(req.body.username);
   //console.log('user found?', user);
   // if user found in db, compare input password to password hash in database
-  const hashedPassword = await bcrypt.hash(req.body.password, 10);
-  req.body.password = hashedPassword
   const loginOk = user && await bcrypt.compare(req.body.password, user.password);
   if (loginOk) {
     delete user.password;

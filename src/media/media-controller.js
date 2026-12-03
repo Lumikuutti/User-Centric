@@ -16,7 +16,7 @@ const getMediaItems = async (req, res) => {
 };
 
 const getMediaItemById = async (req, res) => {
-  const mediaItem = await findMediaItemById(req.params.id);
+  const mediaItem = !isNaN(req.params.id) && await findMediaItemById(req.params.id);
   if (mediaItem) {
     res.json(mediaItem);
   } else {
@@ -38,7 +38,7 @@ const postMediaItem = async (req, res) => {
 };
 
 const putMediaItem = async (req, res) => {
-  const updatedItem = await modifyMediaItem(req.params.id, req.body);
+  const updatedItem = !isNaN(req.params.id) && await modifyMediaItem(req.params.id, req.body);
   if (!updatedItem) {
     return res.status(404).json({error: 404, message: 'Item not found.'});
   }
@@ -46,7 +46,7 @@ const putMediaItem = async (req, res) => {
 };
 
 const deleteMediaItem = async (req, res) => {
-  const success = await deleteMediaItemById(req.params.id);
+  const success = !isNaN(req.params.id) && await deleteMediaItemById(req.params.id);
   if (!success) {
     return res.status(404).json({error: 404, message: 'Item not found.'});
   }

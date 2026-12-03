@@ -8,7 +8,17 @@
   "main": "index.js",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "nodemon src/index.js"
+    "dev": "nodemon src/index.js",
+    "docs": "apidoc -i src/ -o docs/"
+  },
+   "apidoc": {
+    "title": "Node.js study exersice API docs",
+    "url": "http://127.0.0.1:3000/docs",
+    "order": [
+      "Authentication",
+      "Media",
+      "User"
+    ]
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
