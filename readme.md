@@ -9,4 +9,4 @@ Assingment was completed to a limited degree, specifically for posting Media Ite
 
 ![screentshot of Generated API docs](image.png)
 ![second screenshot of Generater API docs](image-2.png)
-![screenshot of successful login with hashed password](image-1.png)
+![screenshot of successful login with token](image-1.png)
